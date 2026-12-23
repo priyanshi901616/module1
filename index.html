@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Mode Toggle</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+    darkMode: "class"
+}
+</script>
+
+<script>
+if(localStorage.getItem("theme")=="dark"){
+    document.documentElement.classList.add("dark");
+}
+</script>
+
+</head>
+
+<body class="transition-all duration-500 bg-gradient-to-r from-blue-100 to-cyan-200 dark:from-gray-900 dark:to-black">
+
+<div class="min-h-screen flex justify-center items-center">
+
+<div class="bg-white dark:bg-gray-800 shadow-2xl rounded-2xl p-10 w-96 text-center transition-all duration-500">
+
+<h1 class="text-4xl font-bold text-gray-800 dark:text-white mb-3">
+🌙 Dark Mode
+</h1>
+
+<p class="text-gray-600 dark:text-gray-300 mb-6">
+Develop a Dark Mode Toggle Site using
+Tailwind CSS & LocalStorage.
+</p>
+
+<button id="toggleBtn"
+class="px-6 py-3 rounded-full bg-indigo-600 text-white hover:bg-indigo-700 transition">
+🌙 Dark Mode
+</button>
+
+<div class="mt-8">
+
+<div class="p-4 rounded-lg bg-gray-100 dark:bg-gray-700">
+
+<h2 class="font-bold text-lg dark:text-white">
+Current Theme
+</h2>
+
+<p id="themeText"
+class="text-indigo-600 dark:text-yellow-400 font-semibold mt-2">
+Light Mode
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const btn=document.getElementById("toggleBtn");
+const themeText=document.getElementById("themeText");
+
+function updateTheme(){
+
+if(document.documentElement.classList.contains("dark")){
+
+themeText.innerHTML="🌙 Dark Mode";
+
+btn.innerHTML="☀️ Light Mode";
+
+localStorage.setItem("theme","dark");
+
+}else{
+
+themeText.innerHTML="☀️ Light Mode";
+
+btn.innerHTML="🌙 Dark Mode";
+
+localStorage.setItem("theme","light");
+
+}
+
+}
+
+updateTheme();
+
+btn.onclick=function(){
+
+document.documentElement.classList.toggle("dark");
+
+updateTheme();
+
+}
+
+</script>
+
+</body>
+</html>
